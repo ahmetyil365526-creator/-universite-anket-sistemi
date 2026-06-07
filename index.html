@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üniversite Oylama Sistemi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-vote-yea"></i>
+                    <span>UniOylama</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#elections" class="nav-link">Seçimler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#events" class="nav-link">Etkinlikler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#evaluations" class="nav-link">Değerlendirmeler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#results" class="nav-link">Sonuçlar</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Giriş
+                    </button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">
+                        <i class="fas fa-user-plus"></i>
+                        Kayıt
+                    </button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">Üniversitenizi Şekillendirin</span>
+                <br>
+                <span class="hero-subtitle">Sesiniz, Seçiminiz, Geleceğiniz</span>
+            </h1>
+            <p class="hero-description">
+                Kulüp seçimlerine katılın, etkinlikler için Oy kullanın ve Kurs geri bildirimleri yapın. 
+                Daha iyi bir Üniversite topluluğu oluşturmak için her Oy önemlidir.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="scrollToSection('elections')">
+                    <i class="fas fa-vote-yea"></i>
+                    Oylamaya Başla
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="showDemo()">
+                    <i class="fas fa-play-circle"></i>
+                    Demo İzle
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 class="stat-number">2,847</h3>
+                    <p class="stat-label">Aktif Oy Kullanıcısı</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">156</h3>
+                    <p class="stat-label">Aktif Anket</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">98%</h3>
+                    <p class="stat-label">Memnuniyet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Neden UniOylama?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Güvenli & Adil</h3>
+                    <p>Gelişmiş şifreleme, oyunuzun gizli kalmasını ve sürecin şeffaf olmasını sağlar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Gerçek Zamanlı Sonuçlar</h3>
+                    <p>Canlı oy sayımı ve sonuçların gerçekleştiği gibi görün.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobil Uyumlu</h3>
+                    <p>Duyarlı tasarımımızla her yerden, her Zaman, her Cihazda Oy Kullanın.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Analitik Panel</h3>
+                    <p>Yöneticiler ve Organizatörler için Kapsamlı içgörüler ve İstatistikler.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Club Elections Section -->
+    <section id="elections" class="elections-section">
+        <div class="container">
+            <h2 class="section-title">Kulüp Seçimleri</h2>
+            <div class="elections-grid">
+                <div class="election-card">
+                    <div class="election-header">
+                        <h3>Öğrenci Konseyi Başkanı</h3>
+                        <span class="badge badge-active">Active</span>
+                        <span class="election-deadline">3 gün içinde sona eriyor</span>
+                    </div>
+                    <div class="election-content">
+                        <p>2024-2025 akademik yılı için bir sonraki Öğrenci Konseyi Başkanı için Oy kullanın.</p>
+                        <div class="candidates">
+                            <div class="candidate">
+                                <img src="https://picsum.photos/seed/candidate1/60/60" alt="Candidate" class="candidate-avatar">
+                                <div class="candidate-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Bilgisayar Bilimleri Bölümü</p>
+                                    <div class="candidate-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 45%"></div>
+                                        </div>
+                                        <span class="vote-count">245 oy</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="vote('election1', 'sarah')">Oy Ver</button>
+                            </div>
+                            <div class="candidate">
+                                <img src="https://picsum.photos/seed/candidate2/60/60" alt="Candidate" class="candidate-avatar">
+                                <div class="candidate-info">
+                                    <h4>Michael Chen</h4>
+                                    <p>İşletme Yönetimi</p>
+                                    <div class="candidate-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 35%"></div>
+                                        </div>
+                                        <span class="vote-count">189 oy</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="vote('election1', 'michael')">Vote</button>
+                            </div>
+                            <div class="candidate">
+                                <img src="https://picsum.photos/seed/candidate3/60/60" alt="Candidate" class="candidate-avatar">
+                                <div class="candidate-info">
+                                    <h4>Emily Rodriguez</h4>
+                                    <p>Siyaset Bilimi</p>
+                                    <div class="candidate-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 30%"></div>
+                                        </div>
+                                        <span class="vote-count">167 oy</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="vote('election1', 'emily')">Oy Ver</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="election-card">
+                    <div class="election-header">
+                        <h3>Bilgisayar Bilimleri Kulübü</h3>
+                        <span class="badge badge-active">Active</span>
+                        <span class="election-deadline">5 gün içinde sona eriyor</span>
+                    </div>
+                    <div class="election-content">
+                        <p>Sonraki BS kulübü liderlik ekibini seçin.</p>
+                        <div class="candidates">
+                            <div class="candidate">
+                                <img src="https://picsum.photos/seed/candidate4/60/60" alt="Candidate" class="candidate-avatar">
+                                <div class="candidate-info">
+                                    <h4>Alex Thompson</h4>
+                                    <p>Yazılım Mühendisliği</p>
+                                    <div class="candidate-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 52%"></div>
+                                        </div>
+                                        <span class="vote-count">89 oy</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="vote('election2', 'alex')">Oy Ver</button>
+                            </div>
+                            <div class="candidate">
+                                <img src="https://picsum.photos/seed/candidate5/60/60" alt="Candidate" class="candidate-avatar">
+                                <div class="candidate-info">
+                                    <h4>Jessica Lee</h4>
+                                    <p>Veri Bilimi</p>
+                                    <div class="candidate-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 48%"></div>
+                                        </div>
+                                        <span class="vote-count">82 oy</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="vote('election2', 'jessica')">Oy Ver</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Voting Section -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <h2 class="section-title">Etkinlik Oylaması</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/springfest/400/200" alt="Spring Festival">
+                        <div class="event-overlay">
+                            <span class="event-category">Festival</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Bahar Festivali Teması</h3>
+                        <p>Yılın Bahar Festivali için tema seçimimize yardım edin!</p>
+                        <div class="voting-options">
+                            <div class="option-item">
+                                <input type="radio" id="theme1" name="spring-theme" value="retro">
+                                <label for="theme1">
+                                    <span class="option-title">Retro Canlanma</span>
+                                    <span class="option-desc">80'ler ve 90'lar temalı festival</span>
+                                    <span class="option-votes">342 oy</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="theme2" name="spring-theme" value="future">
+                                <label for="theme2">
+                                    <span class="option-title">Geleceğe Doğru</span>
+                                    <span class="option-desc">Teknoloji ve inovasyon teması</span>
+                                    <span class="option-votes">298 oy</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="theme3" name="spring-theme" value="global">
+                                <label for="theme3">
+                                    <span class="option-title">Küresel Kutlama</span>
+                                    <span class="option-desc">Uluslararası kültürler gösterisi</span>
+                                    <span class="option-votes">256 oy</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="theme4" name="spring-theme" value="nature">
+                                <label for="theme4">
+                                    <span class="option-title">Doğa'nın Senfonisi</span>
+                                    <span class="option-desc">Çevresel ve doğa teması</span>
+                                    <span class="option-votes">189 oy</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEventVote('spring-theme')">Oyu Gönder</button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/concert/400/200" alt="Concert">
+                        <div class="event-overlay">
+                            <span class="event-category">Eğlence</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Konuşmacı Seçimi</h3>
+                        <p>Yılın mezuniyet törenindeki konuk konuşmacı için Oy kullanın.</p>
+                        <div class="voting-options">
+                            <div class="option-item">
+                                <input type="radio" id="speaker1" name="speaker" value="tech-ceo">
+                                <label for="speaker1">
+                                    <span class="option-title">Teknoloji CEO'su</span>
+                                    <span class="option-desc">AI'de öncü yenilikçi</span>
+                                    <span class="option-votes">567 oy</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="speaker2" name="speaker" value="scientist">
+                                <label for="speaker2">
+                                    <span class="option-title">Nobel Scientist</span>
+                                    <span class="option-desc">Renowned researcher</span>
+                                    <span class="option-votes">423 votes</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="speaker3" name="speaker" value="artist">
+                                <label for="speaker3">
+                                    <span class="option-title">Famous Artist</span>
+                                    <span class="option-desc">Creative industry leader</span>
+                                    <span class="option-votes">389 votes</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEventVote('speaker')">Oyu Gönder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Evaluations Section -->
+    <section id="evaluations" class="evaluations-section">
+        <div class="container">
+            <h2 class="section-title">Kurs Değerlendirmeleri</h2>
+            <div class="evaluations-grid">
+                <div class="evaluation-card">
+                    <div class="evaluation-header">
+                        <h3>Bilgisayar Bilimlerine Giriş</h3>
+                        <span class="course-code">BS101</span>
+                        <span class="instructor">Prof. John Smith</span>
+                    </div>
+                    <div class="evaluation-content">
+                        <div class="rating-section">
+                            <h4>Overall Course Rating</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star" onclick="rateCourse(1)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(2)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(3)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(4)"></i>
+                                <i class="far fa-star" onclick="rateCourse(5)"></i>
+                            </div>
+                        </div>
+                        <div class="feedback-section">
+                            <h4>What did you like about this course?</h4>
+                            <textarea class="feedback-textarea" placeholder="Share your thoughts about the course content, teaching style, assignments..."></textarea>
+                        </div>
+                        <div class="feedback-section">
+                            <h4>How could this course be improved?</h4>
+                            <textarea class="feedback-textarea" placeholder="Suggestions for improvement..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEvaluation('BS101')">Değerlendirme Gönder</button>
+                    </div>
+                </div>
+
+                <div class="evaluation-card">
+                    <div class="evaluation-header">
+                        <h4>İş Ahlakı</h4>
+                        <span class="course-code">İŞ301</span>
+                        <span class="instructor">Prof. Sarah Johnson</span>
+                    </div>
+                    <div class="evaluation-content">
+                        <div class="rating-section">
+                            <h4>Overall Course Rating</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star" onclick="rateCourse(1)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(2)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(3)"></i>
+                                <i class="fas fa-star" onclick="rateCourse(4)"></i>
+                                <i class="far fa-star" onclick="rateCourse(5)"></i>
+                            </div>
+                        </div>
+                        <div class="feedback-section">
+                            <h4>What did you like about this course?</h4>
+                            <textarea class="feedback-textarea" placeholder="Share your thoughts about the course content, teaching style, assignments..."></textarea>
+                        </div>
+                        <div class="feedback-section">
+                            <h4>How could this course be improved?</h4>
+                            <textarea class="feedback-textarea" placeholder="Suggestions for improvement..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEvaluation('İŞ301')">Değerlendirme Gönder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section">
+        <div class="container">
+            <h2 class="section-title">Canlı Sonuçlar</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Öğrenci Konseyi Başkanı</h3>
+                    <div class="result-chart">
+                        <div class="chart-item">
+                            <span class="chart-label">Sarah Johnson</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 45%"></div>
+                                <span class="chart-percentage">45%</span>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <span class="chart-label">Michael Chen</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 35%"></div>
+                                <span class="chart-percentage">35%</span>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <span class="chart-label">Emily Rodriguez</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 30%"></div>
+                                <span class="chart-percentage">30%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-stats">
+                        <span class="total-votes">Toplam Oy: 601</span>
+                        <span class="last-updated">Son güncelleme: 2 dakika önce</span>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Spring Festival Theme</h3>
+                    <div class="result-chart">
+                        <div class="chart-item">
+                            <span class="chart-label">Retro Canlanma</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 35%"></div>
+                                <span class="chart-percentage">35%</span>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <span class="chart-label">Geleceğe Doğru</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 30%"></div>
+                                <span class="chart-percentage">30%</span>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <span class="chart-label">Küresel Kutlama</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 25%"></div>
+                                <span class="chart-percentage">25%</span>
+                            </div>
+                        </div>
+                        <div class="chart-item">
+                            <span class="chart-label">Doğa'nın Senfonisi</span>
+                            <div class="chart-bar">
+                                <div class="chart-fill" style="width: 20%"></div>
+                                <span class="chart-percentage">20%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-stats">
+                        <span class="total-votes">Toplam Oy: 1.085</span>
+                        <span class="last-updated">Son güncelleme: 5 dakika önce</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>UniOylama</h4>
+                    <p>Universite toplulukları için modern oylama platformu. Güvenli, adil ve şeffaf seçimler.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Bağlantılar</h4>
+                    <ul>
+                        <li><a href="#elections">Kulüp Seçimleri</a></li>
+                        <li><a href="#events">Etkinlik Oylaması</a></li>
+                        <li><a href="#evaluations">Kurs Değerlendirmeleri</a></li>
+                        <li><a href="#results">Canlı Sonuçlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Destek</h4>
+                    <ul>
+                        <li><a href="#">Yardım Merkezi</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                        <li><a href="#">Hizmet Şartları</a></li>
+                        <li><a href="#">Bize Ulaşın</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@unioylama.edu</p>
+                    <p><i class="fas fa-phone"></i> +90 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Üniversite Kampüsü, Bina A</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 UniOylama. Tüm hakları saklıdır. | Üniversite toplulukları için ❤️ ile yapıldı</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Hesabınıza Giriş Yapın</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="university@example.edu">
+                </div>
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" required placeholder="Şifrenizi girin">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+                <p class="form-footer">
+                    Hesabınız yok mu? <a href="#" onclick="switchToRegister()">Buradan kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Hesabınızı Oluşturun</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="fullName">Tam Ad</label>
+                    <input type="text" id="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="university@example.edu">
+                </div>
+                <div class="form-group">
+                    <label for="role">Rol</label>
+                    <select id="role" required>
+                        <option value="">Rolünüzü seçin</option>
+                        <option value="student">Öğrenci</option>
+                        <option value="faculty">Öğretim Üyesi</option>
+                        <option value="staff">Personel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" required placeholder="Güçlü bir şifre oluşturun">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Hesap Oluştur</button>
+                <p class="form-footer">
+                    Zaten hesabınız var mı? <a href="#" onclick="switchToLogin()">Buradan giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

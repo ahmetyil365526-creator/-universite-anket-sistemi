@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli - UniOylama</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-dashboard {
+            padding: 100px 0 2rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .admin-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-header h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-sidebar {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .admin-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        
+        .stat-card.success {
+            background: linear-gradient(135deg, var(--success-color), #059669);
+        }
+        
+        .stat-card.warning {
+            background: linear-gradient(135deg, var(--warning-color), #d97706);
+        }
+        
+        .stat-card.error {
+            background: linear-gradient(135deg, var(--error-color), #dc2626);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .admin-table th {
+            background: var(--light-bg);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .admin-table tr:hover {
+            background: var(--light-bg);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-ended {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+        }
+        
+        .create-poll-form {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-vote-yea"></i>
+                    <span>UniOylama Yönetici</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" onclick="goToMainSite()">
+                        <i class="fas fa-home"></i>
+                        Ana Site
+                    </button>
+                    <button class="btn btn-primary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Çıkış
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard">
+        <div class="admin-header">
+            <h1>Yönetici Paneli</h1>
+        </div>
+        
+        <div class="admin-container">
+            <div class="admin-grid">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item">
+                            <a href="#overview" class="sidebar-link active" onclick="showSection('overview')">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Genel Bakış
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#polls" class="sidebar-link" onclick="showSection('polls')">
+                                <i class="fas fa-vote-yea"></i>
+                                Anket Yönetimi
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#create" class="sidebar-link" onclick="showSection('create')">
+                                <i class="fas fa-plus-circle"></i>
+                                Anket Oluştur
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#users" class="sidebar-link" onclick="showSection('users')">
+                                <i class="fas fa-users"></i>
+                                Kullanıcılar
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#analytics" class="sidebar-link" onclick="showSection('analytics')">
+                                <i class="fas fa-chart-bar"></i>
+                                Analitikler
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#settings" class="sidebar-link" onclick="showSection('settings')">
+                                <i class="fas fa-cog"></i>
+                                Ayarlar
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="admin-content">
+                    <!-- Overview Section -->
+                    <section id="overview" class="admin-section">
+                        <h2 class="section-title">Genel Bakış</h2>
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">156</div>
+                                <span class="total-votes">Toplam Oy: 601</span>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-number">89</div>
+                                <div class="stat-label">Aktif Anket</div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-number">2.847</div>
+                                <div class="stat-label">Toplam Oy</div>
+                            </div>
+                            <div class="stat-card error">
+                                <div class="stat-number">1.234</div>
+                                <div class="stat-label">Aktif Kullanıcı</div>
+                            </div>
+                        </div>
+                        
+                        <h3>Recent Activity</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Zaman</th>
+                                    <th>Kullanıcı</th>
+                                    <th>İşlem</th>
+                                    <th>Detaylar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2 minutes ago</td>
+                                    <td>john.doe@university.edu</td>
+                                    <td>Voted</td>
+                                    <td>Student Council President</td>
+                                </tr>
+                                <tr>
+                                    <td>5 minutes ago</td>
+                                    <td>jane.smith@university.edu</td>
+                                    <td>Voted</td>
+                                    <td>Spring Festival Theme</td>
+                                </tr>
+                                <tr>
+                                    <td>10 minutes ago</td>
+                                    <td>admin@university.edu</td>
+                                    <td>Anket Sil</td>
+                                    <td>CS Club Election</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Manage Polls Section -->
+                    <section id="polls" class="admin-section" style="display: none;">
+                        <h2>Anket Yönetimi</h2>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Anket Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Tip</th>
+                                    <th>Durum</th>
+                                    <th>Oy Sayısı</th>
+                                    <th>Oluşturulma</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Öğrenci Konseyi Başkanı</td>
+                                    <td>Kulüp Seçimi</td>
+                                    <td>Tek Seçenekli</td>
+                                    <td><span class="status-badge status-active">Aktif</span></td>
+                                    <td>601</td>
+                                    <td>15 Ocak 2024</td>
+                                    <td><div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" onclick="editPoll('1')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="viewResults('1')">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="endPoll('1')">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Spring Festival Theme</td>
+                                    <td>Event Voting</td>
+                                    <td>Multiple Choice</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>1,085</td>
+                                    <td>Jan 20, 2024</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-primary" onclick="editPoll('2')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="viewResults('2')">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="endPoll('2')">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Bilgisayar Bilimleri Kulübü Seçimi</td>
+                                    <td>Club Election</td>
+                                    <td>Single Choice</td>
+                                    <td><span class="status-badge status-ended">Sona Erdi</span></td>
+                                    <td>171</td>
+                                    <td>Jan 10, 2024</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="viewResults('3')">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="deletePoll('3')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Create Poll Section -->
+                    <section id="create" class="admin-section" style="display: none;">
+                        <h2>Create New Poll</h2>
+                        <form class="create-poll-form" onsubmit="createPoll(event)">
+                            <div class="form-group">
+                                <label for="pollTitle">Poll Title</label>
+                                <input type="text" id="pollTitle" required placeholder="Enter poll title">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="pollDescription">Description</label>
+                                <textarea id="pollDescription" required placeholder="Describe the poll purpose" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pollCategory">Category</label>
+                                    <select id="pollCategory" required>
+                                        <option value="">Select category</option>
+                                        <option value="club_election">Club Election</option>
+                                        <option value="event_voting">Event Voting</option>
+                                        <option value="course_evaluation">Course Evaluation</option>
+                                        <option value="general">General</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pollType">Poll Type</label>
+                                    <select id="pollType" required onchange="updatePollType()">
+                                        <option value="">Select type</option>
+                                        <option value="single">Single Choice</option>
+                                        <option value="multiple">Multiple Choice</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pollEndDate">End Date</label>
+                                    <input type="datetime-local" id="pollEndDate" required>
+                                </div>
+                                
+                                <div class="form-group" id="maxSelectionsGroup" style="display: none;">
+                                    <label for="maxSelections">Max Selections</label>
+                                    <input type="number" id="maxSelections" min="2" max="10" value="2">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group form-group-full">
+                                <label>Poll Options</label>
+                                <div id="pollOptions">
+                                    <div class="option-input-group">
+                                        <input type="text" placeholder="Option 1" required>
+                                        <input type="text" placeholder="Description (optional)">
+                                    </div>
+                                    <div class="option-input-group">
+                                        <input type="text" placeholder="Option 2" required>
+                                        <input type="text" placeholder="Description (optional)">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline" onclick="addPollOption()">
+                                    <i class="fas fa-plus"></i>
+                                    Add Option
+                                </button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="anonymousPoll">
+                                    Anonymous Voting
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-plus-circle"></i>
+                                Create Poll
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Users Section -->
+                    <section id="users" class="admin-section" style="display: none;">
+                        <h2>User Management</h2>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Registered</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>john.doe@university.edu</td>
+                                    <td>Student</td>
+                                    <td>Jan 5, 2024</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser('1')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="suspendUser('1')">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>jane.smith@university.edu</td>
+                                    <td>Faculty</td>
+                                    <td>Jan 3, 2024</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-sm btn-outline" onclick="editUser('2')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline" onclick="suspendUser('2')">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- Analytics Section -->
+                    <section id="analytics" class="admin-section" style="display: none;">
+                        <h2>Analytics Dashboard</h2>
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">78%</div>
+                                <div class="stat-label">Voter Turnout</div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-number">4.2</div>
+                                <div class="stat-label">Avg. Rating</div>
+                            </div>
+                            <div class="stat-card warning">
+                                <div class="stat-number">156</div>
+                                <div class="stat-label">Polls This Month</div>
+                            </div>
+                            <div class="stat-card error">
+                                <div class="stat-number">92%</div>
+                                <div class="stat-label">Satisfaction Rate</div>
+                            </div>
+                        </div>
+                        
+                        <h3>Voting Trends</h3>
+                        <div class="chart-placeholder">
+                            <p>Chart visualization would go here</p>
+                            <p>Integration with charting library like Chart.js recommended</p>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section id="settings" class="admin-section" style="display: none;">
+                        <h2>System Settings</h2>
+                        <form class="create-poll-form">
+                            <div class="form-group">
+                                <label for="siteTitle">Site Title</label>
+                                <input type="text" id="siteTitle" value="UniVote">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adminEmail">Admin Email</label>
+                                <input type="email" id="adminEmail" value="admin@university.edu">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maxPollDuration">Maximum Poll Duration (days)</label>
+                                <input type="number" id="maxPollDuration" value="30" min="1" max="365">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="allowAnonymous" checked>
+                                    Allow Anonymous Voting
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="requireApproval" checked>
+                                    Require Admin Approval for New Polls
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Settings
+                            </button>
+                        </form>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Admin dashboard JavaScript
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.admin-section');
+            sections.forEach(section => section.style.display = 'none');
+            
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+            
+            // Update sidebar active state
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => link.classList.remove('active'));
+            
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+        
+        function updatePollType() {
+            const pollType = document.getElementById('pollType').value;
+            const maxSelectionsGroup = document.getElementById('maxSelectionsGroup');
+            
+            if (pollType === 'multiple') {
+                maxSelectionsGroup.style.display = 'block';
+            } else {
+                maxSelectionsGroup.style.display = 'none';
+            }
+        }
+        
+        function addPollOption() {
+            const optionsContainer = document.getElementById('pollOptions');
+            const optionCount = optionsContainer.children.length + 1;
+            
+            const optionGroup = document.createElement('div');
+            optionGroup.className = 'option-input-group';
+            optionGroup.innerHTML = `
+                <input type="text" placeholder="Option ${optionCount}" required>
+                <input type="text" placeholder="Description (optional)">
+                <button type="button" class="btn btn-sm btn-outline" onclick="removePollOption(this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            
+            optionsContainer.appendChild(optionGroup);
+        }
+        
+        function removePollOption(button) {
+            button.parentElement.remove();
+        }
+        
+        function createPoll(event) {
+            event.preventDefault();
+            
+            const pollData = {
+                title: document.getElementById('pollTitle').value,
+                description: document.getElementById('pollDescription').value,
+                category: document.getElementById('pollCategory').value,
+                type: document.getElementById('pollType').value,
+                endDate: document.getElementById('pollEndDate').value,
+                maxSelections: document.getElementById('maxSelections').value,
+                anonymous: document.getElementById('anonymousPoll').checked,
+                options: Array.from(document.querySelectorAll('#pollOptions input[type="text"]:first-of-type'))
+                    .map(input => input.value)
+                    .filter(value => value.trim() !== '')
+            };
+            
+            // Validate poll data
+            if (!pollData.title || !pollData.description || !pollData.category || !pollData.type || !pollData.endDate) {
+                showMessage('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (pollData.options.length < 2) {
+                showMessage('Please add at least 2 options', 'error');
+                return;
+            }
+            
+            // In a real application, this would send data to server
+            console.log('Creating poll:', pollData);
+            showMessage('Poll created successfully!', 'success');
+            
+            // Reset form
+            event.target.reset();
+            document.getElementById('pollOptions').innerHTML = `
+                <div class="option-input-group">
+                    <input type="text" placeholder="Option 1" required>
+                    <input type="text" placeholder="Description (optional)">
+                </div>
+                <div class="option-input-group">
+                    <input type="text" placeholder="Option 2" required>
+                    <input type="text" placeholder="Description (optional)">
+                </div>
+            `;
+            
+            // Switch to polls section
+            showSection('polls');
+        }
+        
+        function editPoll(pollId) {
+            showMessage(`Editing poll ${pollId}`, 'info');
+            // In a real app, this would open edit modal or navigate to edit page
+        }
+        
+        function viewResults(pollId) {
+            showMessage(`Viewing results for poll ${pollId}`, 'info');
+            // In a real app, this would show detailed results
+        }
+        
+        function endPoll(pollId) {
+            if (confirm('Are you sure you want to end this poll? This action cannot be undone.')) {
+                showMessage(`Poll ${pollId} has been ended`, 'success');
+                // In a real app, this would send request to server
+            }
+        }
+        
+        function deletePoll(pollId) {
+            if (confirm('Are you sure you want to delete this poll? This action cannot be undone.')) {
+                showMessage(`Poll ${pollId} has been deleted`, 'success');
+                // In a real app, this would send request to server
+            }
+        }
+        
+        function editUser(userId) {
+            showMessage(`Editing user ${userId}`, 'info');
+            // In a real app, this would open edit modal
+        }
+        
+        function suspendUser(userId) {
+            if (confirm('Are you sure you want to suspend this user?')) {
+                showMessage(`User ${userId} has been suspended`, 'warning');
+                // In a real app, this would send request to server
+            }
+        }
+        
+        function goToMainSite() {
+            window.location.href = 'index.html';
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        function showMessage(message, type = 'info') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${type}`;
+            messageDiv.textContent = message;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 3000;
+                max-width: 300px;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => messageDiv.remove(), 300);
+            }, 5000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum end date to tomorrow
+            const endDateInput = document.getElementById('pollEndDate');
+            if (endDateInput) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                endDateInput.min = tomorrow.toISOString().slice(0, 16);
+            }
+        });
+    </script>
+</body>
+</html>
